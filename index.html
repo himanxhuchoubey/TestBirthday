@@ -18,7 +18,7 @@
       margin: 0;
       min-height: 100vh;
       overflow: hidden;
-      font-family: "Segoe UI", Arial, sans-serif;
+      font-family: Georgia, "Times New Roman", serif;
       color: var(--ink);
       background:
         radial-gradient(ellipse at 12% 18%, rgba(255,255,255,.9), transparent 34%),
@@ -102,6 +102,24 @@
       bottom: 8px;
       left: 8px;
       animation-delay: -4s;
+    }
+
+    .card-heart {
+      position: absolute;
+      z-index: 0;
+      top: 50%;
+      left: 50%;
+      color: #e75b78;
+      font-size: clamp(110px, 24vw, 220px);
+      line-height: 1;
+      opacity: .16;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      animation: heartPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes heartPulse {
+      50% { transform: translate(-50%, -50%) scale(1.08); }
     }
 
     @keyframes floralSway {
@@ -262,7 +280,43 @@
       100% { opacity: 1; transform: scale(1) rotate(0); }
     }
 
-    .page { display: none; position: relative; z-index: 1; }
+    .page {
+      display: none;
+      position: relative;
+      z-index: 1;
+      isolation: isolate;
+    }
+
+    .page::before,
+    .page::after {
+      position: absolute;
+      z-index: -1;
+      color: #d987a7;
+      opacity: .42;
+      font-size: clamp(36px, 7vw, 58px);
+      line-height: 1;
+      pointer-events: none;
+      text-shadow: 0 2px 8px rgba(128, 100, 154, .22);
+      animation: pageFlowerDrift 5s ease-in-out infinite alternate;
+    }
+
+    .page::before {
+      content: "✿";
+      top: 3%;
+      right: 2%;
+    }
+
+    .page::after {
+      content: "❀";
+      bottom: 3%;
+      left: 2%;
+      animation-delay: -2.5s;
+    }
+
+    @keyframes pageFlowerDrift {
+      to { transform: translateY(8px) rotate(18deg); }
+    }
+
     .page.active { display: block; animation: enter 0.55s cubic-bezier(.2,.8,.2,1); }
 
     @keyframes enter {
@@ -608,6 +662,7 @@
           <circle cx="98" cy="60" r="2.5" fill="#d9c29d" stroke="none" />
         </g>
       </svg>
+      <div class="card-heart" aria-hidden="true">&#128149;</div>
       <section class="page active" id="home">
         <div class="badge">Today is special</div>
         <h1>Happy Birthday!</h1>
