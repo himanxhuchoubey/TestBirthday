@@ -221,6 +221,19 @@
       animation: namePop 1s 0.55s cubic-bezier(.2,.8,.2,1) both;
     }
 
+    .home-name {
+      color: var(--pink);
+      font-family: "Segoe Script", "Lucida Handwriting", "Brush Script MT", cursive;
+      font-style: italic;
+      animation: namePop 1s 0.55s cubic-bezier(.2,.8,.2,1) both,
+        homeNameGlow 2.8s 1.55s ease-in-out infinite;
+    }
+
+    @keyframes homeNameGlow {
+      0%, 100% { text-shadow: 0 0 5px rgba(128, 100, 154, .35), 0 0 12px rgba(231, 91, 120, .25); }
+      50% { text-shadow: 0 0 10px rgba(128, 100, 154, .7), 0 0 24px rgba(231, 91, 120, .6); }
+    }
+
     .shayari {
       max-width: 580px;
       margin: 22px auto;
@@ -230,6 +243,17 @@
       font-style: italic;
       line-height: 1.8;
       letter-spacing: .2px;
+    }
+
+    .special-signoff {
+      margin-top: 8px;
+      font-size: clamp(17px, 3vw, 22px);
+    }
+
+    .shayari-lines {
+      max-width: 100%;
+      font-size: clamp(7px, calc((100vw - 100px) / 30), 18px);
+      white-space: nowrap;
     }
 
     @keyframes namePop {
@@ -258,19 +282,31 @@
       animation: balloonRise var(--rise-time) linear forwards;
     }
 
-    .falling-flower {
+    .falling-petal {
       position: fixed;
       z-index: 1;
       top: -40px;
       left: var(--flower-left);
       width: var(--flower-size);
       height: auto;
-      opacity: .7;
-      filter: drop-shadow(0 2px 4px rgba(63, 51, 75, .2));
-      animation: flowerFall var(--flower-duration) linear forwards;
+      opacity: .82;
+      filter: drop-shadow(0 2px 4px rgba(95, 31, 51, .24));
+      animation: petalFall var(--flower-duration) linear forwards;
     }
 
-    @keyframes flowerFall {
+    .falling-bg-flower {
+      position: fixed;
+      z-index: 1;
+      top: -44px;
+      left: var(--flower-left);
+      width: var(--flower-size);
+      height: auto;
+      opacity: .62;
+      filter: drop-shadow(0 2px 4px rgba(95, 31, 51, .16));
+      animation: petalFall var(--flower-duration) linear forwards;
+    }
+
+    @keyframes petalFall {
       to { transform: translate3d(var(--flower-drift), 110vh, 0) rotate(var(--flower-spin)); }
     }
 
@@ -454,6 +490,54 @@
       box-shadow: 0 6px 18px rgba(73, 52, 95, 0.22);
     }
 
+    .music-prompt {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(46, 35, 56, .42);
+      backdrop-filter: blur(7px);
+    }
+
+    .music-prompt[hidden] { display: none; }
+
+    .music-prompt-card {
+      width: min(390px, 100%);
+      padding: 30px 24px;
+      border: 1px solid rgba(63, 51, 75, .12);
+      border-radius: 24px;
+      background: var(--cream);
+      box-shadow: 0 24px 70px rgba(37, 26, 47, .24);
+      text-align: center;
+      animation: cardIn .45s ease-out both;
+    }
+
+    .music-prompt-card h2 {
+      margin: 0;
+      color: var(--pink);
+      font: 600 26px Georgia, serif;
+    }
+
+    .music-prompt-card p {
+      margin: 12px auto 20px;
+      font-size: 15px;
+    }
+
+    .music-prompt-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .music-prompt-actions .prompt-later {
+      background: #eee7f4;
+      color: var(--ink);
+      box-shadow: none;
+    }
+
     .confetti {
       position: fixed;
       z-index: 1;
@@ -567,7 +651,7 @@
       <section class="page active" id="home">
         <div class="badge">Today is special</div>
         <h1>Happy Birthday!</h1>
-        <span class="name">Himanshu</span>
+        <span class="name home-name">Himanshu</span>
         <p>Wishing you a day full of laughter, cake, good surprises, and everything that makes you smile.</p>
         <button id="celebrate" type="button">Celebrate! &#127881;</button>
       </section>
@@ -576,12 +660,12 @@
         <div class="badge">Made just for you</div>
         <div class="ending-mark" aria-hidden="true">&#127800; &#10024; &#127800;</div>
         <h1 style="font-size:clamp(38px,6vw,58px)">Specially For U..&#127800;</h1>
-        <p class="shayari">Agar Kuch Jatana Ho Toh Zaroor Jatana,<br>
+        <p class="shayari shayari-lines">Agar Kuch Jatana Ho Toh Zaroor Jatana,<br>
           Zyada Pareshan Krta Hu Toh Beshak Batana,<br>
           Ke Jyada Nhi Jaanta Hu Aapki Pasand Ke Baare Mei,<br>
           Agar Ye Tohfa Pasand Aaye,<br>
           Toh Zaroor Batana..</p>
-        <span class="name">With lots of love, for Himanshu</span>
+        <span class="name special-signoff">With Lots of Love for Yoouuu..</span>
         <p class="shayari">Made from heart by Himanshu Choubey..</p>
       </section>
 
@@ -631,8 +715,19 @@
       </section>
     </main>
   </div>
-  <audio id="backgroundMusic" src="birthday-song.mp3" autoplay loop preload="auto"></audio>
+  <audio id="backgroundMusic" src="birthday-song.mp3" loop preload="auto"></audio>
   <button class="music-control" id="music" type="button" aria-label="Play birthday music" title="Play birthday music">&#9835;</button>
+  <div class="music-prompt" id="musicPrompt" role="dialog" aria-modal="true" aria-labelledby="musicPromptTitle">
+    <div class="music-prompt-card">
+      <div class="badge">A little birthday soundtrack</div>
+      <h2 id="musicPromptTitle">Play the song?</h2>
+      <p id="musicPromptMessage">Add a little music to the celebration?</p>
+      <div class="music-prompt-actions">
+        <button id="promptPlay" type="button">Play song &#9835;</button>
+        <button class="prompt-later" id="promptLater" type="button">Maybe later</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const colors = ["#a98bb8", "#cfb8d5", "#9eb8ad", "#b6c4dc", "#e0b8c5"];
@@ -640,6 +735,9 @@
     const decor = document.getElementById("decor");
     const musicAudio = document.getElementById("backgroundMusic");
     const musicButton = document.getElementById("music");
+    const musicPrompt = document.getElementById("musicPrompt");
+    const musicPromptMessage = document.getElementById("musicPromptMessage");
+    const promptPlayButton = document.getElementById("promptPlay");
     let musicPlaying = false;
     let musicStarting = false;
     let musicAttempt = 0;
@@ -674,46 +772,86 @@
     for (let i = 0; i < 8; i++) addBalloon(i);
     addSparkles();
 
+    function addFallingPetal() {
+      const svgNamespace = "http://www.w3.org/2000/svg";
+      const petal = document.createElementNS(svgNamespace, "svg");
+      petal.setAttribute("viewBox", "0 0 36 48");
+      petal.classList.add("falling-petal");
+      const colors = ["#d83a59", "#e75b78", "#ef91a5", "#b92446", "#f3a5b4"];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+
+      const shape = document.createElementNS(svgNamespace, "path");
+      shape.setAttribute("d", "M18 2C28 8 34 17 32 26C30 35 23 43 18 47C13 43 6 35 4 26C2 17 8 8 18 2Z");
+      shape.setAttribute("fill", color);
+      shape.setAttribute("stroke", "#fff");
+      shape.setAttribute("stroke-opacity", ".65");
+      shape.setAttribute("stroke-width", "1");
+      petal.appendChild(shape);
+
+      const vein = document.createElementNS(svgNamespace, "path");
+      vein.setAttribute("d", "M18 7C15 16 15 26 18 39");
+      vein.setAttribute("fill", "none");
+      vein.setAttribute("stroke", "#fff");
+      vein.setAttribute("stroke-opacity", ".45");
+      vein.setAttribute("stroke-width", "1");
+      vein.setAttribute("stroke-linecap", "round");
+      petal.appendChild(vein);
+
+      petal.style.setProperty("--flower-left", Math.random() * 100 + "vw");
+      petal.style.setProperty("--flower-size", (20 + Math.random() * 16) + "px");
+      petal.style.setProperty("--flower-duration", (7 + Math.random() * 4) + "s");
+      petal.style.setProperty("--flower-drift", ((Math.random() - 0.5) * 180) + "px");
+      petal.style.setProperty("--flower-spin", (360 + Math.random() * 540) + "deg");
+      petal.addEventListener("animationend", () => petal.remove());
+      decor.appendChild(petal);
+    }
+
     function addFallingFlower() {
       const svgNamespace = "http://www.w3.org/2000/svg";
       const flower = document.createElementNS(svgNamespace, "svg");
       flower.setAttribute("viewBox", "0 0 40 40");
-      flower.classList.add("falling-flower");
-      const color = colors[Math.floor(Math.random() * colors.length)];
+      flower.classList.add("falling-bg-flower");
+      const flowerColors = ["#f3a5b4", "#e75b78", "#ead8ee", "#d9c8e5", "#fff1f4"];
+      const color = flowerColors[Math.floor(Math.random() * flowerColors.length)];
 
       for (let i = 0; i < 5; i++) {
         const petal = document.createElementNS(svgNamespace, "ellipse");
         petal.setAttribute("cx", "20");
         petal.setAttribute("cy", "9");
-        petal.setAttribute("rx", "5");
-        petal.setAttribute("ry", "8");
+        petal.setAttribute("rx", "5.5");
+        petal.setAttribute("ry", "9");
         petal.setAttribute("transform", "rotate(" + (i * 72) + " 20 20)");
         petal.setAttribute("fill", color);
         petal.setAttribute("stroke", "#fff");
-        petal.setAttribute("stroke-width", "1.2");
+        petal.setAttribute("stroke-opacity", ".75");
+        petal.setAttribute("stroke-width", "1");
         flower.appendChild(petal);
       }
 
       const center = document.createElementNS(svgNamespace, "circle");
       center.setAttribute("cx", "20");
       center.setAttribute("cy", "20");
-      center.setAttribute("r", "4");
-      center.setAttribute("fill", "#d9c29d");
+      center.setAttribute("r", "3.5");
+      center.setAttribute("fill", "#e8c776");
       flower.appendChild(center);
       flower.style.setProperty("--flower-left", Math.random() * 100 + "vw");
-      flower.style.setProperty("--flower-size", (26 + Math.random() * 18) + "px");
-      flower.style.setProperty("--flower-duration", (7 + Math.random() * 4) + "s");
-      flower.style.setProperty("--flower-drift", ((Math.random() - 0.5) * 180) + "px");
-      flower.style.setProperty("--flower-spin", (360 + Math.random() * 540) + "deg");
+      flower.style.setProperty("--flower-size", (24 + Math.random() * 24) + "px");
+      flower.style.setProperty("--flower-duration", (7 + Math.random() * 5) + "s");
+      flower.style.setProperty("--flower-drift", ((Math.random() - 0.5) * 220) + "px");
+      flower.style.setProperty("--flower-spin", (360 + Math.random() * 720) + "deg");
       flower.addEventListener("animationend", () => flower.remove());
       decor.appendChild(flower);
     }
 
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       for (let i = 0; i < 10; i++) {
-        window.setTimeout(addFallingFlower, i * 300);
+        window.setTimeout(addFallingPetal, i * 300);
       }
-      window.setInterval(addFallingFlower, 700);
+      window.setInterval(addFallingPetal, 700);
+      for (let i = 0; i < 24; i++) {
+        window.setTimeout(addFallingFlower, i * 100);
+      }
+      window.setInterval(addFallingFlower, 220);
     }
 
     function celebrate() {
@@ -786,8 +924,9 @@
       }, () => {
         if (attempt !== musicAttempt) return;
         musicStarting = false;
-        musicButton.title = "Autoplay blocked; tap to play background music";
-        musicButton.setAttribute("aria-label", "Autoplay blocked; tap to play background music");
+        musicPromptMessage.textContent = "The song could not start. Check the music file, then try again.";
+        musicPrompt.hidden = false;
+        promptPlayButton.focus();
       });
     }
 
@@ -804,6 +943,16 @@
     musicButton.addEventListener("click", () => {
       if (musicPlaying || musicStarting) stopMusic();
       else startMusic();
+    });
+
+    promptPlayButton.addEventListener("click", () => {
+      musicPrompt.hidden = true;
+      startMusic();
+    });
+
+    document.getElementById("promptLater").addEventListener("click", () => {
+      musicPrompt.hidden = true;
+      musicButton.focus();
     });
 
     musicAudio.addEventListener("error", () => {
@@ -828,7 +977,6 @@
     });
 
     button.addEventListener("click", celebrate);
-    startMusic();
   </script>
 </body>
 </html>
